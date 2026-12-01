@@ -1,3 +1,5 @@
+[![arckhe-deepsearchagent — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-deepsearchagent/)
+
 # DeepSearchAgent
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
@@ -173,36 +175,36 @@ agent = DeepSearchAgent(config)
 
 ```
 DeepSearchAgent-Demo/
-â”œâ”€â”€ src/                              # Codigo-fonte principal
-â”‚   â”œâ”€â”€ agent.py                      # Classe principal DeepSearchAgent
-â”‚   â”œâ”€â”€ llms/                         # Modulo de LLMs
-â”‚   â”‚   â”œâ”€â”€ base.py                   # Classe base abstrata (BaseLLM)
-â”‚   â”‚   â”œâ”€â”€ deepseek.py               # Implementacao DeepSeek
-â”‚   â”‚   â””â”€â”€ openai_llm.py             # Implementacao OpenAI
-â”‚   â”œâ”€â”€ nodes/                        # Nos de processamento (pipeline)
-â”‚   â”‚   â”œâ”€â”€ base_node.py              # Classes base dos nos
-â”‚   â”‚   â”œâ”€â”€ report_structure_node.py  # Geracao de estrutura do relatorio
-â”‚   â”‚   â”œâ”€â”€ search_node.py            # Nos de busca (inicial e reflexao)
-â”‚   â”‚   â”œâ”€â”€ summary_node.py           # Nos de resumo (inicial e reflexao)
-â”‚   â”‚   â””â”€â”€ formatting_node.py        # Formatacao do relatorio final
-â”‚   â”œâ”€â”€ prompts/                      # Prompts do sistema
-â”‚   â”‚   â””â”€â”€ prompts.py                # Definicoes de todos os prompts
-â”‚   â”œâ”€â”€ state/                        # Gerenciamento de estado
-â”‚   â”‚   â””â”€â”€ state.py                  # Dataclasses (State, Paragraph, Research, Search)
-â”‚   â”œâ”€â”€ tools/                        # Ferramentas externas
-â”‚   â”‚   â””â”€â”€ search.py                 # Integracao com Tavily Search
-â”‚   â””â”€â”€ utils/                        # Utilitarios
-â”‚       â”œâ”€â”€ config.py                 # Gerenciamento de configuracao (Config)
-â”‚       â””â”€â”€ text_processing.py        # Processamento de texto e JSON
-â”œâ”€â”€ examples/                         # Exemplos de uso
-â”‚   â”œâ”€â”€ basic_usage.py                # Exemplo basico
-â”‚   â”œâ”€â”€ advanced_usage.py             # Exemplo avancado
-â”‚   â””â”€â”€ streamlit_app.py              # Interface web Streamlit
-â”œâ”€â”€ reports/                          # Diretorio de saida dos relatorios
-â”œâ”€â”€ config.py                         # Arquivo de configuracao (chaves de API)
-â”œâ”€â”€ requirements.txt                  # Dependencias Python
-â”œâ”€â”€ LICENSE                           # Licenca MIT
-â””â”€â”€ README.md                         # Este arquivo
+├── src/                              # Codigo-fonte principal
+│   ├── agent.py                      # Classe principal DeepSearchAgent
+│   ├── llms/                         # Modulo de LLMs
+│   │   ├── base.py                   # Classe base abstrata (BaseLLM)
+│   │   ├── deepseek.py               # Implementacao DeepSeek
+│   │   └── openai_llm.py             # Implementacao OpenAI
+│   ├── nodes/                        # Nos de processamento (pipeline)
+│   │   ├── base_node.py              # Classes base dos nos
+│   │   ├── report_structure_node.py  # Geracao de estrutura do relatorio
+│   │   ├── search_node.py            # Nos de busca (inicial e reflexao)
+│   │   ├── summary_node.py           # Nos de resumo (inicial e reflexao)
+│   │   └── formatting_node.py        # Formatacao do relatorio final
+│   ├── prompts/                      # Prompts do sistema
+│   │   └── prompts.py                # Definicoes de todos os prompts
+│   ├── state/                        # Gerenciamento de estado
+│   │   └── state.py                  # Dataclasses (State, Paragraph, Research, Search)
+│   ├── tools/                        # Ferramentas externas
+│   │   └── search.py                 # Integracao com Tavily Search
+│   └── utils/                        # Utilitarios
+│       ├── config.py                 # Gerenciamento de configuracao (Config)
+│       └── text_processing.py        # Processamento de texto e JSON
+├── examples/                         # Exemplos de uso
+│   ├── basic_usage.py                # Exemplo basico
+│   ├── advanced_usage.py             # Exemplo avancado
+│   └── streamlit_app.py              # Interface web Streamlit
+├── reports/                          # Diretorio de saida dos relatorios
+├── config.py                         # Arquivo de configuracao (chaves de API)
+├── requirements.txt                  # Dependencias Python
+├── LICENSE                           # Licenca MIT
+└── README.md                         # Este arquivo
 ```
 
 ## Arquitetura
@@ -468,7 +470,3 @@ Este projeto esta licenciado sob a licenca MIT - veja o arquivo [LICENSE](LICENS
 ---
 
 Se este projeto foi util para voce, deixe uma estrela!
-
----
-
-Projeto adaptado da comunidade ARCKHÉ TDS - ARCKHÉe
