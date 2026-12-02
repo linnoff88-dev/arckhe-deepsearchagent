@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arckhe-deepsearchagent — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-deepsearchagent/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>arckhe-deepsearchagent</h1><p>Um agente de pesquisa profunda com IA, sem dependencia de frameworks como LangChain. Gera relatorios de pesquisa de alta qualidade em Markdown atraves de buscas iterativas com mecanismo de reflexao.</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-deepsearchagent/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-deepsearchagent/guia/">Guia</a></div>
+<div class="wrap">
+<p><a href="capa/capa.png">![arckhe-deepsearchagent — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-deepsearchagent/)</p>
+<h1>DeepSearchAgent</h1>
+<p><a href="https://img.shields.io/badge/Python-3.9+-blue.svg">![Python</a>](https://python.org)</p>
+<p><a href="https://img.shields.io/badge/License-MIT-green.svg">![License</a>](LICENSE)</p>
+<p><a href="https://img.shields.io/badge/LLM-DeepSeek-red.svg">![DeepSeek</a>](https://platform.deepseek.com/)</p>
+<p><a href="https://img.shields.io/badge/Search-Tavily-yellow.svg">![Tavily</a>](https://tavily.com/)</p>
+<p>Um agente de pesquisa profunda com IA, <strong>sem dependencia de frameworks</strong> como LangChain. Gera relatorios de pesquisa de alta qualidade em Markdown atraves de buscas iterativas com mecanismo de reflexao.</p>
+<h2>Funcionalidades</h2>
+<ul>
+<li><strong>Sem framework</strong>: Implementado do zero, sem dependencia de frameworks pesados</li>
+<li><strong>Suporte a multiplos LLMs</strong>: Compativel com DeepSeek, OpenAI e outros modelos de linguagem</li>
+<li><strong>Busca inteligente</strong>: Integracao com o motor de busca Tavily para pesquisas web de alta qualidade</li>
+<li><strong>Mecanismo de reflexao</strong>: Otimizacao em multiplas rodadas para garantir profundidade e completude da pesquisa</li>
+<li><strong>Gerenciamento de estado</strong>: Rastreamento completo do processo de pesquisa com suporte a salvamento e retomada</li>
+<li><strong>Interface web</strong>: Interface amigavel com Streamlit</li>
+<li><strong>Saida em Markdown</strong>: Relatorios de pesquisa formatados em Markdown</li>
+</ul>
+<h2>Como funciona</h2>
+<p>O DeepSearchAgent utiliza uma abordagem de pesquisa em etapas:</p>
+<pre>
+graph TD
+    A[Consulta do usuario] --&gt; B[Gerar estrutura do relatorio]
+    B --&gt; C[Iterar por cada paragrafo]
+    C --&gt; D[Busca inicial]
+    D --&gt; E[Gerar resumo inicial]
+    E --&gt; F[Loop de reflexao]
+    F --&gt; G[Busca de reflexao]
+    G --&gt; H[Atualizar resumo]
+    H --&gt; I{Atingiu limite de reflexoes?}
+    I --&gt;|Nao| F
+    I --&gt;|Sim| J{Todos os paragrafos concluidos?}
+    J --&gt;|Nao| C
+    J --&gt;|Sim| K[Formatar relatorio final]
+    K --&gt; L[Relatorio gerado]
+</pre>
+<h3>Fluxo principal</h3>
+<p>1. <strong>Geracao de estrutura</strong>: Gera o outline e a estrutura de paragrafos a partir da consulta</p>
+<p>2. <strong>Pesquisa inicial</strong>: Cria queries de busca para cada paragrafo e coleta informacoes relevantes</p>
+<p>3. <strong>Resumo inicial</strong>: Gera o primeiro rascunho de cada paragrafo com base nos resultados da busca</p>
+<p>4. <strong>Reflexao e refinamento</strong>: Multiplas rodadas de reflexao para identificar lacunas e complementar a pesquisa</p>
+<p>5. <strong>Integracao final</strong>: Consolida todos os paragrafos em um relatorio completo em Markdown</p>
+<h2>Inicio rapido</h2>
+<h3>1. Pre-requisitos</h3>
+<p>Python 3.9 ou superior:</p>
+<pre>
+python --version
+</pre>
+<h3>2. Clonar o repositorio</h3>
+<pre>
+git clone https://github.com/666ghj/BettaFish.git
+cd BettaFish
+</pre>
+<h3>3. Instalar dependencias</h3>
+<pre>
+# Criar e ativar ambiente virtual (recomendado)
+python -m venv venv
+source venv/bin/activate  # Linux/macOS
+# venv\Scripts\activate   # Windows
+
+# Instalar dependencias
+pip install -r requirements.txt
+</pre>
+<h3>4. Configurar chaves de API</h3>
+<p>Edite o arquivo <code>config.py</code> na raiz do projeto com suas chaves:</p>
+<pre>
+# Chaves de API
+DEEPSEEK_API_KEY = &quot;sua_chave_deepseek&quot;
+OPENAI_API_KEY = &quot;sua_chave_openai&quot;       # Opcional
+TAVILY_API_KEY = &quot;sua_chave_tavily&quot;
+
+# Configuracoes do modelo
+DEFAULT_LLM_PROVIDER = &quot;deepseek&quot;
+DEEPSEEK_MODEL = &quot;deepseek-chat&quot;
+OPENAI_MODEL = &quot;gpt-4o-mini&quot;
+
+# Parametros do agente
+MAX_REFLECTIONS = 2
+SEARCH_RESULTS_PER_QUERY = 3
+SEARCH_CONTENT_MAX_LENGTH = 20000
+OUTPUT_DIR = &quot;reports&quot;
+SAVE_INTERMEDIATE_STATES = True
+</pre>
+<h3>5. Executar</h3>
+<p>Escolha uma das formas de uso abaixo.</p>
+<h2>Formas de uso</h2>
+<h3>Opcao 1: Scripts de exemplo</h3>
+<p><strong>Uso basico</strong> - executa uma consulta pre-definida e exibe o resultado:</p>
+<pre>
+python examples/basic_usage.py
+</pre>
+<p><strong>Uso avancado</strong> - demonstra configuracao personalizada, multiplas pesquisas e gerenciamento de estado:</p>
+<pre>
+python examples/advanced_usage.py
+</pre>
+<h3>Opcao 2: Interface web</h3>
+<p>Inicie a interface Streamlit (as chaves de API podem ser inseridas diretamente na interface):</p>
+<pre>
+streamlit run examples/streamlit_app.py
+</pre>
+<h3>Opcao 3: Via codigo</h3>
+<pre>
+from src import DeepSearchAgent, load_config
+
+# Carregar configuracao do config.py
+config = load_config()
+
+# Criar o agente
+agent = DeepSearchAgent(config)
+
+# Executar pesquisa
+relatorio = agent.research(&quot;Tendencias de inteligencia artificial em 2025&quot;, save_report=True)
+print(relatorio)
+</pre>
+<h3>Opcao 4: Configuracao personalizada via codigo</h3>
+<pre>
+from src import DeepSearchAgent, Config
+
+# Configuracao customizada
+config = Config(
+    default_llm_provider=&quot;deepseek&quot;,
+    deepseek_model=&quot;deepseek-chat&quot;,
+    max_reflections=3,           # Mais rodadas de reflexao
+    max_search_results=5,        # Mais resultados por busca
+    output_dir=&quot;meus_relatorios&quot; # Diretorio de saida personalizado
+)
+
+# Definir chaves de API
+config.deepseek_api_key = &quot;sua_chave&quot;
+config.tavily_api_key = &quot;sua_chave_tavily&quot;
+
+agent = DeepSearchAgent(config)
+</pre>
+<h2>Estrutura do projeto</h2>
+<pre>
+DeepSearchAgent-Demo/
+├── src/                              # Codigo-fonte principal
+│   ├── agent.py                      # Classe principal DeepSearchAgent
+│   ├── llms/                         # Modulo de LLMs
+│   │   ├── base.py                   # Classe base abstrata (BaseLLM)
+│   │   ├── deepseek.py               # Implementacao DeepSeek
+│   │   └── openai_llm.py             # Implementacao OpenAI
+│   ├── nodes/                        # Nos de processamento (pipeline)
+│   │   ├── base_node.py              # Classes base dos nos
+│   │   ├── report_structure_node.py  # Geracao de estrutura do relatorio
+│   │   ├── search_node.py            # Nos de busca (inicial e reflexao)
+│   │   ├── summary_node.py           # Nos de resumo (inicial e reflexao)
+│   │   └── formatting_node.py        # Formatacao do relatorio final
+│   ├── prompts/                      # Prompts do sistema
+│   │   └── prompts.py                # Definicoes de todos os prompts
+│   ├── state/                        # Gerenciamento de estado
+│   │   └── state.py                  # Dataclasses (State, Paragraph, Research, Search)
+│   ├── tools/                        # Ferramentas externas
+│   │   └── search.py                 # Integracao com Tavily Search
+│   └── utils/                        # Utilitarios
+│       ├── config.py                 # Gerenciamento de configuracao (Config)
+│       └── text_processing.py        # Processamento de texto e JSON
+├── examples/                         # Exemplos de uso
+│   ├── basic_usage.py                # Exemplo basico
+│   ├── advanced_usage.py             # Exemplo avancado
+│   └── streamlit_app.py              # Interface web Streamlit
+├── reports/                          # Diretorio de saida dos relatorios
+├── config.py                         # Arquivo de configuracao (chaves de API)
+├── requirements.txt                  # Dependencias Python
+├── LICENSE                           # Licenca MIT
+└── README.md                         # Este arquivo
+</pre>
+<h2>Arquitetura</h2>
+<pre>
+graph TB
+    subgraph &quot;Camada do usuario&quot;
+        A[Consulta]
+        B[Interface Web]
+        C[Linha de comando]
+    end
+
+    subgraph &quot;Camada de controle&quot;
+        D[DeepSearchAgent]
+    end
+
+    subgraph &quot;Nos de processamento&quot;
+        E[ReportStructureNode&lt;br/&gt;Estrutura do relatorio]
+        F[FirstSearchNode&lt;br/&gt;Busca inicial]
+        G[FirstSummaryNode&lt;br/&gt;Resumo inicial]
+        H[ReflectionNode&lt;br/&gt;Busca de reflexao]
+        I[ReflectionSummaryNode&lt;br/&gt;Resumo de reflexao]
+        J[ReportFormattingNode&lt;br/&gt;Formatacao final]
+    end
+
+    subgraph &quot;Camada de LLMs&quot;
+        K[DeepSeekLLM]
+        L[OpenAILLM]
+        M[BaseLLM]
+    end
+
+    subgraph &quot;Ferramentas&quot;
+        N[Tavily Search]
+        O[Processamento de texto]
+        P[Configuracao]
+    end
+
+    subgraph &quot;Gerenciamento de estado&quot;
+        Q[State]
+        R[Paragraph]
+        S[Research]
+        T[Search]
+    end
+
+    subgraph &quot;Persistencia&quot;
+        U[Estado em JSON]
+        V[Relatorio em Markdown]
+        W[Logs]
+    end
+
+    A --&gt; D
+    B --&gt; D
+    C --&gt; D
+
+    D --&gt; E
+    D --&gt; F
+    D --&gt; G
+    D --&gt; H
+    D --&gt; I
+    D --&gt; J
+
+    E --&gt; K
+    E --&gt; L
+    F --&gt; K
+    F --&gt; L
+    G --&gt; K
+    G --&gt; L
+    H --&gt; K
+    H --&gt; L
+    I --&gt; K
+    I --&gt; L
+    J --&gt; K
+    J --&gt; L
+
+    K --&gt; M
+    L --&gt; M
+
+    F --&gt; N
+    H --&gt; N
+
+    D --&gt; O
+    D --&gt; P
+
+    D --&gt; Q
+    Q --&gt; R
+    R --&gt; S
+    S --&gt; T
+
+    Q --&gt; U
+    D --&gt; V
+    D --&gt; W
+
+    style A fill:#e1f5fe
+    style D fill:#f3e5f5
+    style E fill:#fff3e0
+    style F fill:#fff3e0
+    style G fill:#fff3e0
+    style H fill:#fff3e0
+    style I fill:#fff3e0
+    style J fill:#fff3e0
+    style K fill:#e8f5e8
+    style L fill:#e8f5e8
+    style N fill:#fce4ec
+    style Q fill:#f1f8e9
+</pre>
+<h2>Referencia da API</h2>
+<h3>DeepSearchAgent</h3>
+<p>Classe principal do agente de pesquisa.</p>
+<pre>
+class DeepSearchAgent:
+    def __init__(self, config: Optional[Config] = None)
+    def research(self, query: str, save_report: bool = True) -&gt; str
+    def get_progress_summary(self) -&gt; Dict[str, Any]
+    def load_state(self, filepath: str)
+    def save_state(self, filepath: str)
+</pre>
+<table>
+<tr><th>Metodo</th><th>Descricao</th></tr>
+<tr><th>`research(query, save_report)`</th><th>Executa a pesquisa completa e retorna o relatorio em Markdown</th></tr>
+<tr><th>`get_progress_summary()`</th><th>Retorna um dicionario com o progresso atual da pesquisa</th></tr>
+<tr><th>`load_state(filepath)`</th><th>Carrega o estado de uma pesquisa anterior a partir de um arquivo JSON</th></tr>
+<tr><th>`save_state(filepath)`</th><th>Salva o estado atual da pesquisa em um arquivo JSON</th></tr>
+</table>
+<h3>Config</h3>
+<p>Classe de configuracao que controla o comportamento do agente.</p>
+<pre>
+class Config:
+    # Chaves de API
+    deepseek_api_key: Optional[str]
+    openai_api_key: Optional[str]
+    tavily_api_key: Optional[str]
+
+    # Configuracao do modelo
+    default_llm_provider: str = &quot;deepseek&quot;
+    deepseek_model: str = &quot;deepseek-chat&quot;
+    openai_model: str = &quot;gpt-4o-mini&quot;
+
+    # Configuracao de busca
+    max_search_results: int = 3
+    search_timeout: int = 240
+    max_content_length: int = 20000
+
+    # Configuracao do agente
+    max_reflections: int = 2
+    max_paragraphs: int = 5
+</pre>
+<h2>Exemplos</h2>
+<h3>Pesquisa basica</h3>
+<pre>
+from src import create_agent
+
+agent = create_agent()
+relatorio = agent.research(&quot;Estado atual da computacao quantica&quot;)
+print(relatorio)
+</pre>
+<h3>Parametros personalizados</h3>
+<pre>
+from src import DeepSearchAgent, Config
+
+config = Config(
+    max_reflections=4,        # Reflexao mais profunda
+    max_search_results=8,     # Mais resultados de busca
+    max_paragraphs=6          # Relatorio mais extenso
+)
+
+agent = DeepSearchAgent(config)
+relatorio = agent.research(&quot;Questoes eticas da inteligencia artificial&quot;)
+</pre>
+<h3>Gerenciamento de estado</h3>
+<pre>
+# Iniciar pesquisa
+agent = DeepSearchAgent()
+relatorio = agent.research(&quot;Aplicacoes de blockchain&quot;)
+
+# Salvar estado
+agent.save_state(&quot;pesquisa_blockchain.json&quot;)
+
+# Retomar posteriormente
+novo_agent = DeepSearchAgent()
+novo_agent.load_state(&quot;pesquisa_blockchain.json&quot;)
+
+# Verificar progresso
+progresso = novo_agent.get_progress_summary()
+print(f&quot;Progresso: {progresso[&#x27;progress_percentage&#x27;]}%&quot;)
+</pre>
+<h3>Suporte a multiplos modelos</h3>
+<pre>
+# Usar DeepSeek (padrao)
+config = Config(default_llm_provider=&quot;deepseek&quot;)
+
+# Usar OpenAI
+config = Config(default_llm_provider=&quot;openai&quot;, openai_model=&quot;gpt-4o&quot;)
+</pre>
+<h2>Perguntas frequentes</h2>
+<h3>Quais LLMs sao suportados?</h3>
+<ul>
+<li><strong>DeepSeek</strong>: Recomendado, melhor custo-beneficio</li>
+<li><strong>OpenAI</strong>: GPT-4o, GPT-4o-mini, entre outros</li>
+<li>Novos modelos podem ser adicionados facilmente herdando a classe <code>BaseLLM</code></li>
+</ul>
+<h3>Como obter as chaves de API?</h3>
+<table>
+<tr><th>Servico</th><th>Link</th><th>Observacao</th></tr>
+<tr><th>DeepSeek</th><th>[platform.deepseek.com](https://platform.deepseek.com/)</th><th>Recomendado</th></tr>
+<tr><th>Tavily</th><th>[tavily.com](https://tavily.com/)</th><th>1.000 buscas gratuitas por mes</th></tr>
+<tr><th>OpenAI</th><th>[platform.openai.com](https://platform.openai.com/)</th><th>Opcional</th></tr>
+</table>
+<p>Apos obter as chaves, edite o arquivo <code>config.py</code> na raiz do projeto.</p>
+<h3>Como melhorar a qualidade dos relatorios?</h3>
+<ul>
+<li>Aumentar <code>max_reflections</code> (mais rodadas de reflexao)</li>
+<li>Aumentar <code>max_search_results</code> (mais resultados por busca)</li>
+<li>Ajustar <code>max_content_length</code> (conteudo mais extenso por resultado)</li>
+<li>Usar um modelo LLM mais poderoso</li>
+</ul>
+<h3>Como personalizar os prompts?</h3>
+<p>Edite o arquivo <code>src/prompts/prompts.py</code> para ajustar o comportamento do agente.</p>
+<h3>Outros motores de busca sao suportados?</h3>
+<p>Atualmente apenas o Tavily e suportado. Para adicionar outros, modifique <code>src/tools/search.py</code>.</p>
+<h2>Contribuicao</h2>
+<p>Contribuicoes sao bem-vindas! Siga os passos:</p>
+<p>1. Faca um fork do projeto</p>
+<p>2. Crie uma branch para sua feature (<code>git checkout -b feature/MinhaFeature</code>)</p>
+<p>3. Commit suas alteracoes (<code>git commit -m 'Adicionar MinhaFeature'</code>)</p>
+<p>4. Envie para a branch (<code>git push origin feature/MinhaFeature</code>)</p>
+<p>5. Abra um Pull Request</p>
+<h2>Licenca</h2>
+<p>Este projeto esta licenciado sob a licenca MIT - veja o arquivo <a href="LICENSE">LICENSE</a> para mais detalhes.</p>
+<h2>Agradecimentos</h2>
+<ul>
+<li><a href="https://www.deepseek.com/">DeepSeek</a> pelo excelente servico de LLM</li>
+<li><a href="https://tavily.com/">Tavily</a> pela API de busca de alta qualidade</li>
+</ul>
+<p>---</p>
+<p>Se este projeto foi util para voce, deixe uma estrela!</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-deepsearchagent">arckhe-deepsearchagent</a></div>
+</body>
+</html>
